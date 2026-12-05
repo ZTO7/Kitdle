@@ -23,7 +23,8 @@ sf::Color fillFor(Result result)
     return theme::wrong;
 }
 
-void drawCell(sf::RenderTarget& target, const sf::FloatRect& area, sf::Color fill, bool outlined)
+void drawCell(sf::RenderTarget& target, const sf::FloatRect& area, sf::Color fill, bool outlined,
+              const sf::RenderStates& states = sf::RenderStates::Default)
 {
     sf::RectangleShape box(area.size);
     box.setPosition(area.position);
@@ -33,7 +34,7 @@ void drawCell(sf::RenderTarget& target, const sf::FloatRect& area, sf::Color fil
         box.setOutlineThickness(-2.f); // negative = drawn inside the box
         box.setOutlineColor(theme::outline);
     }
-    target.draw(box);
+    target.draw(box, states);
 }
 
 void drawTitle(sf::RenderTarget& target, const theme::Fonts& fonts)
@@ -56,7 +57,8 @@ void drawHeaders(sf::RenderTarget& target, const theme::Fonts& fonts)
     }
 }
 
-void drawGuessRow(sf::RenderTarget& target, const theme::Fonts& fonts, int row, const Guess& guess)
+void drawGuessRow(sf::RenderTarget& target, const theme::Fonts& fonts, int row, const Guess& guess,
+                  const RevealAnimation& reveal)
 {
     const Kit& kit = *guess.kit;
     const std::array<std::string, categoryCount> values = {
@@ -65,7 +67,18 @@ void drawGuessRow(sf::RenderTarget& target, const theme::Fonts& fonts, int row, 
     for (int column = 0; column < categoryCount; ++column)
     {
         const sf::FloatRect area = cellRect(row, column);
-        drawCell(target, area, fillFor(guess.feedback[column]), false);
+        const CellView view = reveal.cellView(row, column);
+
+        // Squash everything in this cell vertically around its centre - this is
+        // what makes it look like it's flipping over.
+        sf::Transform squash;
+        squash.scale({1.f, view.scaleY}, area.position + area.size / 2.f);
+        const sf::RenderStates states(squash);
+
+        if (view.showResult)
+            drawCell(target, area, fillFor(guess.feedback[column]), false, states);
+        else
+            drawCell(target, area, theme::panel, true, states); // face-down
 
         sf::Text label(fonts.body, values[column], 24);
         label.setFillColor(theme::textColor);
@@ -81,7 +94,7 @@ void drawGuessRow(sf::RenderTarget& target, const theme::Fonts& fonts, int row, 
             swatch.setOutlineColor(theme::textColor);
             swatch.setPosition({area.position.x + 14.f,
                                 area.position.y + area.size.y / 2.f - radius});
-            target.draw(swatch);
+            target.draw(swatch, states);
 
             const float textLeft = area.position.x + 14.f + 2 * radius + 10.f;
             theme::shrinkToFit(label, area.position.x + area.size.x - textLeft - 8.f);
@@ -92,12 +105,13 @@ void drawGuessRow(sf::RenderTarget& target, const theme::Fonts& fonts, int row, 
             theme::shrinkToFit(label, area.size.x - 16.f);
             theme::centerIn(label, area);
         }
-        target.draw(label);
+        target.draw(label, states);
     }
 }
 } // namespace
 
-void drawBoard(sf::RenderTarget& target, const theme::Fonts& fonts, const Game& game)
+void drawBoard(sf::RenderTarget& target, const theme::Fonts& fonts, const Game& game,
+               const RevealAnimation& reveal)
 {
     drawTitle(target, fonts);
     drawHeaders(target, fonts);
@@ -107,7 +121,7 @@ void drawBoard(sf::RenderTarget& target, const theme::Fonts& fonts, const Game& 
     {
         if (row < static_cast<int>(guesses.size()))
         {
-            drawGuessRow(target, fonts, row, guesses[row]);
+            drawGuessRow(target, fonts, row, guesses[row], reveal);
         }
         else
         {

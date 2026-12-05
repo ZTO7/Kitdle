@@ -1,0 +1,13 @@
+CS-201
+Project by Zane Turkson-Ocran
+
+The Idea for this project is based on the New York Times Game: Wordle.
+This game is that idea extrapolated for the premier league outfits, also called Kits
+In general, we give the Kits data points based on their home/away, their sponsor data types, their color, etc.
+You then make guesses trying to use the guesses to narrow your guess down to the answer.
+The data structure I used for this is a queue program to flip the boxes for the guesses in order
+given more time on this program, and in the future. I would work on making it be able to be played in browser, as well as adding pictures and making it workable for multiple years instead
+of just the single season that I made it work for now.
+
+I don't know if this report covers everythign but I am also quite positive that most people nowadays know what the general structure of wordle is. Its that but for sports team outfits
+The program was based off of an sfml version of wordle that I found on github by Sagrodat that I modified.

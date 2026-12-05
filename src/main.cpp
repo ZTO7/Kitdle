@@ -46,24 +46,34 @@ int main()
 
     Game game(std::move(kits));
     GuessInput input(game);
+    RevealAnimation reveal;
 
     sf::RenderWindow window(sf::VideoMode({theme::windowWidth, theme::windowHeight}), "Kitdle",
                             sf::Style::Titlebar | sf::Style::Close);
     window.setFramerateLimit(60);
+    sf::Clock frameClock;
 
     while (window.isOpen())
     {
+        reveal.update(frameClock.restart().asSeconds());
+
         while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
             {
                 window.close();
             }
+            else if (reveal.busy())
+            {
+                // Ignore input until the current guess has finished flipping.
+            }
             else if (game.state() == GameState::Playing)
             {
                 if (const Kit* picked = input.handleEvent(*event))
                 {
                     game.makeGuess(*picked);
+                    const int newRow = static_cast<int>(game.guesses().size()) - 1;
+                    reveal.revealRow(newRow, categoryCount);
                     input.clear();
                 }
             }
@@ -71,13 +81,16 @@ int main()
                      key && key->code == sf::Keyboard::Key::Enter)
             {
                 game.newRound();
+                reveal.clear();
                 input.clear();
             }
         }
 
         window.clear(theme::background);
-        drawBoard(window, fonts, game);
-        if (game.state() == GameState::Playing)
+        drawBoard(window, fonts, game, reveal);
+        // Keep showing the input box until the last guess has finished flipping,
+        // so the result isn't given away before the boxes turn over.
+        if (game.state() == GameState::Playing || reveal.busy())
             input.draw(window, fonts);
         else
             drawEndPanel(window, fonts, game);

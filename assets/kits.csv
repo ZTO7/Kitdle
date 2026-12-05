@@ -15,7 +15,7 @@ Brighton & Hove Albion,Home,Finance,Nike,Blue,White
 Brighton & Hove Albion,Away,Finance,Nike,White,Blue
 Brighton & Hove Albion,Third,Finance,Nike,Teal,White
 Chelsea,Home,Crypto,Nike,Blue,Yellow
-Chelsea,Away,Crypto,Nike,Black,
+Chelsea,Away,Crypto,Nike,Black,Gold
 Chelsea,Third,Crypto,Nike,White,Red
 Coventry City,Home,Finance,Hummel,Sky Blue,White
 Coventry City,Away,Finance,Hummel,White,Orange
@@ -32,8 +32,8 @@ Fulham,Third,Tech,Adidas,Sky Blue,Pink
 Hull City,Home,Airline,Oxen,Amber,Black
 Hull City,Away,Airline,Oxen,White,Orange
 Hull City,Third,Airline,Oxen,Blue,White
-Ipswich Town,Home,,Umbro,Blue,
-Ipswich Town,Away,,Umbro,Yellow,Black
+Ipswich Town,Home,Telecommunications,Umbro,Blue,White
+Ipswich Town,Away,Telecommunications,Umbro,Yellow,Black
 Ipswich Town,Third,,Umbro,Black,Gold
 Leeds United,Home,Drinks,Adidas,White,Yellow
 Leeds United,Away,Drinks,Adidas,Yellow,Navy
@@ -41,17 +41,17 @@ Leeds United,Third,Drinks,Adidas,Grey,White
 Liverpool,Home,Finance,Adidas,Red,White
 Liverpool,Away,Finance,Adidas,White,Red
 Liverpool,Third,Finance,Adidas,Black,Claret
-Manchester City,Home,Airline,Puma,Sky Blue,
+Manchester City,Home,Airline,Puma,Sky Blue,White
 Manchester City,Away,Airline,Puma,Black,Yellow
 Manchester City,Third,Airline,Puma,White,Blue
 Manchester United,Home,Tech,Adidas,Red,White
 Manchester United,Away,Tech,Adidas,Blue,Red
 Manchester United,Third,Tech,Adidas,White,Green
 Newcastle United,Home,Drinks,Adidas,Black,White
-Newcastle United,Away,Drinks,Adidas,Navy,
-Newcastle United,Third,Drinks,Adidas,Purple,
-Nottingham Forest,Home,Finance,Adidas,,
-Nottingham Forest,Away,Finance,Adidas,Green,
+Newcastle United,Away,Drinks,Adidas,Navy,White
+Newcastle United,Third,Drinks,Adidas,Purple,Pink
+Nottingham Forest,Home,Finance,Adidas,Red,White
+Nottingham Forest,Away,Finance,Adidas,Green,Red
 Nottingham Forest,Third,Finance,Adidas,Sky Blue,White
 Sunderland,Home,None,Hummel,Red,White
 Sunderland,Away,None,Hummel,Pink,Black

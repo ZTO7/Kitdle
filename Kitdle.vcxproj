@@ -88,6 +88,7 @@
     <ClCompile Include="src\Board.cpp" />
     <ClCompile Include="src\GuessInput.cpp" />
     <ClCompile Include="src\Theme.cpp" />
+    <ClCompile Include="src\RevealAnimation.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Kit.hpp" />
@@ -95,6 +96,8 @@
     <ClInclude Include="src\Board.hpp" />
     <ClInclude Include="src\GuessInput.hpp" />
     <ClInclude Include="src\Theme.hpp" />
+    <ClInclude Include="src\Queue.hpp" />
+    <ClInclude Include="src\RevealAnimation.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
